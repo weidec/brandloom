@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# OS + editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local scratch (screenshots helper profiles, previews, logs)
+_preview/
+*.log
+brandloom-chrome-*/
+.chrome-profile/
+
+# Node is not needed for the app; ignore stray folders if someone uses it
+node_modules/
+npm-debug.log*

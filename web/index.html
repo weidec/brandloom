@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0e0b">
+  <meta name="description" content="BrandLoom 本地品牌视觉生成工作台：输入品牌名，实时生成可下载的 SVG 标志、WCAG 色板、字体建议、应用样机与整套品牌手册。">
+  <title>BrandLoom — 本地品牌视觉生成工作台</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#studio">跳到创作工作台</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-loom" viewBox="0 0 32 32">
+      <rect x="3" y="6" width="21" height="7" rx="3.5" fill="currentColor"/>
+      <rect x="8" y="14" width="21" height="7" rx="3.5" fill="currentColor"/>
+      <rect x="3" y="22" width="17" height="6" rx="3" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24">
+      <path d="M12 4v14.5M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+      <path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24">
+      <path d="M4 7h3.2c4.5 0 5.6 10 10 10H20M4 17h3.2c1.6 0 2.8-1.2 3.8-2.9M12.8 9.8c1-1.7 2.3-2.8 4.6-2.8H20M17.2 4.2L20 7l-2.8 2.8M17.2 14.2L20 17l-2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24">
+      <path d="M20 12a8 8 0 0 1-13.7 5.7M4 12a8 8 0 0 1 13.7-5.7M17.7 3.2v3.2h-3.2M6.3 20.8v-3.2h3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 3.5v11.2M7.3 10.3L12 15l4.7-4.7M4.5 19.5h15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24">
+      <path d="M4 8.3L12 4l8 4.3v7.4L12 20l-8-4.3zM4 8.3l8 4.3 8-4.3M12 12.6V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10.5" width="14" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="M12 2.2l2.1 7.7 7.7 2.1-7.7 2.1L12 21.8l-2.1-7.7L2.2 12l7.7-2.1z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-family-monogram" viewBox="0 0 24 24">
+      <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M8.2 8v8M15.8 8v8M8.2 12h7.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-family-abstract" viewBox="0 0 24 24">
+      <circle cx="12" cy="8.2" r="4.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="8.4" cy="15" r="4.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="15.6" cy="15" r="4.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="12" cy="12.8" r="1.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-family-emblem" viewBox="0 0 24 24">
+      <path d="M12 2.8l7 2.9v5.2c0 4.4-2.8 7.4-7 10.3-4.2-2.9-7-5.9-7-10.3V5.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M12 7.5l1.3 2.5 2.7.4-2 1.9.5 2.7L12 13.8 9.5 15l.5-2.7-2-1.9 2.7-.4z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-family-wordmark" viewBox="0 0 24 24">
+      <path d="M3.5 7.5h17M6.5 12h11M4.5 16.5h12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+      <circle cx="19.6" cy="16.5" r="1.6" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <header class="topbar" id="top">
+    <div class="topbar-inner">
+      <a class="wordmark-link" href="#top" aria-label="BrandLoom 首页">
+        <span class="loom-badge" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#i-loom"></use></svg></span>
+        <span class="wordmark-text">Brand<em>Loom</em></span>
+      </a>
+      <p class="topbar-context"><span>LOCAL BRAND STUDIO</span><i></i><span>创作方向 01</span></p>
+      <nav class="topbar-nav" aria-label="页面导航">
+        <a href="#studio">工作台</a>
+        <a href="#applications">应用样机</a>
+        <a href="#method">工作流</a>
+      </nav>
+      <p class="local-badge"><span class="pulse-dot" aria-hidden="true"></span><span>本地运行 · 数据不出本机</span></p>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>BRAND IDENTITY, WOVEN LOCALLY <span class="eyebrow-sep">/</span> 01</p>
+        <h1 id="hero-heading">把品牌，<br><span class="keep-together">织成一套<em>可用</em>的视觉。</span></h1>
+        <p class="hero-lede">不是提示词，也不是模板截图。输入一个名字，BrandLoom 在本机实时织出<strong>矢量标志、色板、字体与应用样机</strong>，再打包成一套能直接交付的品牌手册。</p>
+        <div class="hero-cta">
+          <a class="btn btn-accent" href="#studio"><span>开始创作</span><svg aria-hidden="true"><use href="#i-arrow-down"></use></svg></a>
+          <button class="btn btn-ghost" id="hero-example" type="button"><svg aria-hidden="true"><use href="#i-shuffle"></use></svg><span>载入示例品牌</span></button>
+        </div>
+        <dl class="hero-stats" aria-label="能力概览">
+          <div><dt>04</dt><dd>标志方向</dd></div>
+          <div><dt>04</dt><dd>色彩情绪</dd></div>
+          <div><dt>SVG</dt><dd>可编辑矢量</dd></div>
+          <div><dt>ZIP</dt><dd>整套交付</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <span class="hero-halo halo-one"></span>
+        <span class="hero-halo halo-two"></span>
+        <div class="spec-card">
+          <div class="spec-card-head"><span>TYPE SPECIMEN</span><span>01 / 04</span></div>
+          <div class="spec-glyph"><span class="spec-han">山</span><span class="spec-latin">Aa</span></div>
+          <div class="spec-card-foot"><span>宋体 · EDITORIAL</span><span>字重 700</span></div>
+        </div>
+        <div class="bloom-card">
+          <svg viewBox="0 0 180 180" aria-hidden="true">
+            <g transform="rotate(22 90 90)">
+              <path d="M90 90 C56 60 58 22 90 8 C122 22 124 60 90 90Z" fill="#1a1813"/>
+              <path d="M90 90 C56 60 58 22 90 8 C122 22 124 60 90 90Z" fill="#f4eee2" transform="rotate(45 90 90)"/>
+              <path d="M90 90 C56 60 58 22 90 8 C122 22 124 60 90 90Z" fill="#1a1813" transform="rotate(90 90 90)"/>
+              <path d="M90 90 C56 60 58 22 90 8 C122 22 124 60 90 90Z" fill="#1a1813" transform="rotate(135 90 90)"/>
+              <path d="M90 90 C56 60 58 22 90 8 C122 22 124 60 90 90Z" fill="#1a1813" transform="rotate(180 90 90)"/>
+              <path d="M90 90 C56 60 58 22 90 8 C122 22 124 60 90 90Z" fill="#f4eee2" transform="rotate(225 90 90)"/>
+              <path d="M90 90 C56 60 58 22 90 8 C122 22 124 60 90 90Z" fill="#1a1813" transform="rotate(270 90 90)"/>
+              <path d="M90 90 C56 60 58 22 90 8 C122 22 124 60 90 90Z" fill="#1a1813" transform="rotate(315 90 90)"/>
+            </g>
+            <circle cx="90" cy="90" r="22" fill="#f4eee2"/>
+            <circle cx="90" cy="90" r="8" fill="#1a1813"/>
+          </svg>
+          <div class="bloom-card-foot"><span>MARK / 02</span><span>SEED 73192</span></div>
+        </div>
+        <div class="mood-card">
+          <div class="mood-bars" aria-hidden="true"><span class="mb1"></span><span class="mb2"></span><span class="mb3"></span><span class="mb4"></span><span class="mb5"></span></div>
+          <div class="mood-card-foot"><b>苔原 / MOSS</b><span>WCAG AA+</span></div>
+        </div>
+        <div class="prompt-stamp"><span>VECTOR</span><span>NOT</span><span>PROMPTS</span><svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></div>
+        <span class="hero-vertical">WOVEN IN THE BROWSER · NO UPLOAD · 2026</span>
+        <span class="hero-caption">SPECIMEN / 示意图</span>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>字母 / 印章</span><i>✦</i><span>ABSTRACT MARK</span><i>✦</i><span>徽章 / 纹章</span><i>✦</i><span>WORDMARK</span><i>✦</i><span>WCAG 对比度</span><i>✦</i><span>SVG 矢量</span><i>✦</i><span>应用样机</span><i>✦</i><span>ZIP 整套交付</span><i>✦</i>
+        </div>
+        <div class="ticker-group">
+          <span>字母 / 印章</span><i>✦</i><span>ABSTRACT MARK</span><i>✦</i><span>徽章 / 纹章</span><i>✦</i><span>WORDMARK</span><i>✦</i><span>WCAG 对比度</span><i>✦</i><span>SVG 矢量</span><i>✦</i><span>应用样机</span><i>✦</i><span>ZIP 整套交付</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <section class="studio-shell" id="studio" aria-labelledby="studio-heading">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">01 / THE WORKBENCH</p>
+          <h2 id="studio-heading">创作工作台</h2>
+        </div>
+        <p>左边改简报，右边即时更新。不用登录，不用上传，所有图形都在本机生成。</p>
+      </div>
+
+      <div class="studio-layout">
+        <aside class="brief-panel" aria-labelledby="brief-title">
+          <div class="brief-head">
+            <div>
+              <p class="micro-label">THE BRIEF</p>
+              <h3 id="brief-title">品牌简报</h3>
+            </div>
+            <button class="text-pill" id="brief-example" type="button" title="载入下一个示例品牌">
+              <svg aria-hidden="true"><use href="#i-shuffle"></use></svg><span>换个示例</span>
+            </button>
+          </div>
+
+          <form id="brand-form" novalidate autocomplete="off">
+            <div class="form-row">
+              <div class="field-head"><label for="brand-name">品牌名称</label><span class="field-tag required">必填</span></div>
+              <input class="text-input" id="brand-name" name="name" type="text" maxlength="40" placeholder="例如：山岚茶室 / Morrow Studio" autocapitalize="off" spellcheck="false" aria-describedby="name-help name-error" required>
+              <p class="field-help" id="name-help">中文名取首字作印，英文名取首字母成章。</p>
+              <p class="field-error" id="name-error" role="alert" hidden></p>
+            </div>
+
+            <div class="form-row">
+              <div class="field-head"><label for="brand-tagline">一句话标语</label><span class="field-tag">可选</span></div>
+              <input class="text-input" id="brand-tagline" name="tagline" type="text" maxlength="80" placeholder="例如：把山野，泡进日常。" autocomplete="off">
+            </div>
+
+            <fieldset class="form-row choice-field">
+              <legend class="field-head"><span>标志方向</span><span class="field-tag">4 种语言</span></legend>
+              <div class="family-grid" id="family-options" role="radiogroup" aria-label="标志方向"></div>
+            </fieldset>
+
+            <fieldset class="form-row choice-field">
+              <legend class="field-head"><span>风格预设</span><span class="field-tag">线条与字形</span></legend>
+              <div class="preset-grid" id="style-options" role="radiogroup" aria-label="风格预设"></div>
+            </fieldset>
+
+            <fieldset class="form-row choice-field">
+              <legend class="field-head"><span>色彩情绪</span><span class="field-tag">色板与气质</span></legend>
+              <div class="preset-grid mood-grid" id="mood-options" role="radiogroup" aria-label="色彩情绪"></div>
+            </fieldset>
+
+            <div class="form-row seed-row">
+              <div class="field-head"><label for="seed-input">形态种子</label><span class="field-tag" id="example-pos">准备就绪</span></div>
+              <div class="seed-control">
+                <input class="text-input seed-input" id="seed-input" name="seed" type="text" maxlength="32" placeholder="数字或短语" autocomplete="off" spellcheck="false" aria-describedby="seed-help">
+                <button class="icon-button" id="dice-btn" type="button" aria-label="随机换一个种子并重新生成" title="随机换种子"><svg aria-hidden="true"><use href="#i-shuffle"></use></svg></button>
+              </div>
+              <p class="field-help" id="seed-help">同一组输入永远得到同一套图形；换种子，就换一组形态。</p>
+            </div>
+
+            <button class="btn btn-regenerate" id="regenerate-btn" type="button">
+              <svg aria-hidden="true"><use href="#i-loop"></use></svg><span>重新织一套</span><span class="btn-key">NEW SEED</span>
+            </button>
+          </form>
+
+          <p class="privacy-note"><svg aria-hidden="true"><use href="#i-lock"></use></svg><span>全部在本机生成。不上传、不追踪、不需要账号。</span></p>
+        </aside>
+
+        <div class="workbench" id="workbench" aria-busy="true">
+          <div class="workbench-toolbar">
+            <div class="variant-tabs" id="variant-tabs" role="tablist" aria-label="标志变体"></div>
+            <div class="toolbar-actions">
+              <button class="btn btn-quiet btn-small" id="download-svg-btn" type="button" disabled><svg aria-hidden="true"><use href="#i-download"></use></svg><span>当前 SVG</span></button>
+              <button class="btn btn-accent btn-small" id="export-btn" type="button" disabled><svg aria-hidden="true"><use href="#i-archive"></use></svg><span id="export-label">导出整套 ZIP</span></button>
+            </div>
+          </div>
+
+          <figure class="canvas-card" id="canvas-card">
+            <div class="canvas-head">
+              <div class="canvas-head-left"><span class="canvas-dot" aria-hidden="true"></span><span id="preview-family">等待输入品牌</span><span class="canvas-head-sep">/</span><span id="preview-style">—</span></div>
+              <span class="seed-label" id="preview-seed">SEED —</span>
+            </div>
+            <div class="logo-stage" id="logo-stage">
+              <img id="logo-preview" alt="" width="1200" height="720" decoding="async" hidden>
+              <div class="stage-placeholder" id="stage-placeholder">
+                <span class="placeholder-kicker" id="placeholder-kicker">START WITH A NAME</span>
+                <strong id="placeholder-title">写下一个名字，开始织造。</strong>
+                <span class="placeholder-text" id="placeholder-text">或者在左侧点击「换个示例」，立刻看一整套品牌。</span>
+                <span class="stage-spinner" id="stage-spinner" hidden aria-hidden="true"></span>
+              </div>
+            </div>
+            <figcaption class="canvas-foot">
+              <div class="canvas-caption"><strong id="variant-label">品牌标志预览</strong><span id="variant-description">输入品牌名称后，这里会实时显示可下载的 SVG。</span></div>
+              <span class="canvas-spec" id="variant-spec">SVG · 矢量</span>
+            </figcaption>
+          </figure>
+
+          <div class="status-strip" role="status" aria-live="polite">
+            <span class="status-light" id="status-light" data-state="busy" aria-hidden="true"></span>
+            <span id="status-text">正在载入你的本地创作台…</span>
+            <span class="status-tail" id="status-tail">零第三方依赖</span>
+          </div>
+
+          <div class="kit-grid" id="kit-grid" hidden>
+            <article class="kit-card palette-card" aria-labelledby="palette-title">
+              <header class="kit-head">
+                <div><p class="micro-label">COLOR SYSTEM</p><h3 id="palette-title">色板与对比度</h3></div>
+                <span class="kit-note" id="palette-note">—</span>
+              </header>
+              <div class="swatch-grid" id="swatch-grid"></div>
+              <div class="contrast-head"><span>真实 WCAG 对比度</span><span>常规文字 4.5 : 1</span></div>
+              <ul class="contrast-list" id="contrast-list" aria-label="WCAG 对比度检查"></ul>
+              <p class="palette-footnote" id="palette-footnote"></p>
+            </article>
+
+            <article class="kit-card type-card" id="type-card" aria-labelledby="type-title">
+              <header class="kit-head">
+                <div><p class="micro-label">TYPOGRAPHY</p><h3 id="type-title">字体气质</h3></div>
+                <span class="kit-note" id="type-note">—</span>
+              </header>
+              <div class="type-specimen">
+                <span class="type-sample-kicker">DISPLAY / 展示字</span>
+                <p class="type-sample" id="type-sample">Aa</p>
+                <div class="type-display-meta"><strong id="type-display-name">—</strong><span id="type-display-usage">—</span></div>
+              </div>
+              <div class="type-body-block">
+                <p class="type-body-sample" id="type-body-sample">让标题有性格，正文只负责清楚。</p>
+                <div class="type-body-meta"><span id="type-body-name">—</span><span id="type-weights">—</span></div>
+              </div>
+              <p class="type-pairing" id="type-pairing"></p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="applications" id="applications" aria-labelledby="applications-heading" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">02 / APPLICATIONS</p>
+          <h2 id="applications-heading">把标志放进真实场景</h2>
+        </div>
+        <p>四张应用样机随品牌配色、风格与种子一起重绘，每张都可以单独下载为 SVG。</p>
+      </div>
+      <div class="mockup-rows" id="mockup-rows"></div>
+    </section>
+
+    <section class="method" id="method" aria-labelledby="method-heading">
+      <div class="method-intro">
+        <p class="section-kicker">03 / HOW IT WORKS</p>
+        <h2 id="method-heading">从名字到可交付，<br><em>只差一次点击。</em></h2>
+        <p>BrandLoom 把「找灵感」变成「拿到一套能用的东西」：看得见、改得动、带得走。</p>
+      </div>
+      <ol class="method-steps">
+        <li><span class="step-num">01</span><div><h3>写下品牌名</h3><p>中文取首字作印，英文取首字母。所有字符都会在进入图形前做校验与 XML 转义，任意名字都能安全生成。</p></div></li>
+        <li><span class="step-num">02</span><div><h3>选一种视觉语言</h3><p>四种标志方向 × 四种风格预设 × 四种色彩情绪。每次修改，预览实时重织；种子决定这一套图形的具体形态。</p></div></li>
+        <li><span class="step-num">03</span><div><h3>下载整套品牌</h3><p>四个标志变体、四张应用样机、CSS / JSON 令牌与一份可离线打开的品牌手册，装进一个 ZIP。</p></div></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="#top" aria-label="回到 BrandLoom 顶部">
+      <span class="footer-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#i-loom"></use></svg></span>
+      <span>Brand<em>Loom</em></span>
+    </a>
+    <p>本地优先 · 零第三方依赖 · 为认真做品牌的人而织</p>
+    <p class="footer-meta">MIT License · 2026 BrandLoom contributors</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
